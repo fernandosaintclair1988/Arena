@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Onboarding MVP — Arena Cash</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/onboarding.css" />
+</head>
+<body>
+  <div class="app-shell" role="application" aria-label="Protótipo onboarding Arena Cash">
+    <header class="app-header">
+      <p class="app-header__brand"><span>Arena</span>Cash</p>
+      <span class="app-header__badge">MVP · Q2</span>
+    </header>
+
+    <nav id="screen-nav" class="screen-nav screen-nav--hidden" aria-label="Navegação do passo">
+      <button type="button" id="btn-back" class="btn-back" data-action="back" aria-label="Voltar">←</button>
+      <p id="step-label" class="screen-nav__label"></p>
+    </nav>
+
+    <div id="progress-track" class="progress-track progress-track--hidden" aria-hidden="true">
+      <div class="progress-dots" aria-hidden="true">
+        <span class="progress-dot"></span>
+        <span class="progress-dot"></span>
+        <span class="progress-dot"></span>
+      </div>
+      <div class="progress-track__labels">
+        <div class="progress-step">Cadastro ✓</div>
+        <div class="progress-step">Verificar ✓</div>
+        <div class="progress-step">Investir</div>
+      </div>
+    </div>
+
+    <main class="screen-container">
+      <!-- TELA 0 — Entrada pós-KYC -->
+      <section class="screen is-active" data-screen="welcome" aria-labelledby="welcome-title">
+        <p class="section-label">Conta verificada</p>
+        <h1 id="welcome-title" class="screen-title" data-focus-target>Conta verificada!</h1>
+        <p class="screen-lead">Falta só um passo: seu primeiro investimento.</p>
+
+        <div class="edu-card edu-card--highlight">
+          <p class="edu-card__emoji" aria-hidden="true">🤓</p>
+          <p>A gente te guia. Sem escolher entre 7 produtos agora.</p>
+        </div>
+
+        <div class="screen-actions">
+          <button type="button" class="btn-primary" data-action="next">Começar</button>
+          <button type="button" class="btn-tertiary">Explorar depois</button>
+        </div>
+      </section>
+
+      <!-- TELA 1 — Educação: por que começar simples -->
+      <section class="screen" data-screen="eduWhy" aria-labelledby="edu-why-title">
+        <p class="section-label">Investir</p>
+        <h1 id="edu-why-title" class="screen-title" data-focus-target>Seu primeiro investimento</h1>
+        <p class="screen-lead">Por que Tesouro Selic?</p>
+
+        <div class="edu-card">
+          <ul>
+            <li>Liquidez diária</li>
+            <li>Risco baixo</li>
+            <li>Rendimento ~ CDI</li>
+            <li>Ideal para começar</li>
+          </ul>
+        </div>
+
+        <blockquote class="edu-quote">
+          Não é o maior rendimento, mas é o jeito mais seguro de dar o primeiro passo.
+        </blockquote>
+
+        <div class="screen-actions">
+          <button type="button" class="btn-primary" data-action="next">Entendi, continuar</button>
+        </div>
+      </section>
+
+      <!-- TELA 2 — Produto recomendado -->
+      <section class="screen" data-screen="productCard" aria-labelledby="product-title">
+        <p class="section-label">Recomendado pra você</p>
+        <h1 id="product-title" class="screen-title" data-focus-target>Tesouro Selic 2029</h1>
+
+        <article class="investment-card">
+          <div class="investment-card__header">
+            <h2 class="investment-card__name">Tesouro Selic 2029</h2>
+            <span class="investment-card__rate">12,3% a.a.</span>
+          </div>
+          <hr class="investment-card__divider" />
+          <div class="investment-card__meta">
+            <span>Resgate: D+0</span>
+            <span>Risco: Baixo</span>
+          </div>
+          <button
+            type="button"
+            class="btn-text-link"
+            data-action="toggle-saiba-mais"
+            aria-expanded="false"
+            aria-controls="edu-expand"
+          >
+            Saiba mais
+          </button>
+          <div id="edu-expand" class="edu-expand" role="region" aria-label="Detalhes do produto">
+            Título público federal atrelado à taxa Selic. Você pode resgatar a qualquer dia útil.
+            Rendimento acompanha a economia — sobe e desce conforme a Selic muda.
+          </div>
+        </article>
+
+        <div class="screen-actions">
+          <button type="button" class="btn-primary" data-action="next">Investir neste</button>
+        </div>
+      </section>
+
+      <!-- TELA 3 — Valor sugerido -->
+      <section class="screen" data-screen="amountStep" aria-labelledby="amount-title">
+        <p class="section-label">Investir</p>
+        <h1 id="amount-title" class="screen-title" data-focus-target>Quanto investir?</h1>
+
+        <div class="amount-field" aria-label="Valor da aplicação">
+          <p class="amount-field__value">R$&nbsp;100,00</p>
+        </div>
+        <p class="amount-hint">Sugestão: mínimo R$ 100</p>
+
+        <div class="edu-card">
+          <p class="edu-card__title">Por que R$ 100?</p>
+          <p>Valor acessível para testar o app sem comprometer seu orçamento.</p>
+        </div>
+
+        <div class="screen-actions">
+          <button type="button" class="btn-primary" data-action="next">Confirmar aplicação</button>
+        </div>
+      </section>
+
+      <!-- TELA 4 — Confirmação -->
+      <section class="screen" data-screen="confirmStep" aria-labelledby="confirm-title">
+        <p class="section-label">Revisão</p>
+        <h1 id="confirm-title" class="screen-title" data-focus-target>Revise antes de confirmar</h1>
+
+        <ul class="review-list">
+          <li><span>Produto</span><span>Tesouro Selic 2029</span></li>
+          <li><span>Valor</span><span>R$ 100,00</span></li>
+        </ul>
+
+        <div class="disclaimer" role="note">
+          <span class="disclaimer__icon" aria-hidden="true">⚠</span>
+          <span>Rendimento não é garantido e pode variar com a Selic.</span>
+        </div>
+
+        <div class="screen-actions">
+          <button type="button" class="btn-primary" data-action="next">Confirmar</button>
+          <button type="button" class="btn-tertiary" data-action="back">Voltar</button>
+        </div>
+      </section>
+
+      <!-- TELA 5 — 1ª vitória -->
+      <section class="screen" data-screen="firstWin" aria-labelledby="win-title">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h1 id="win-title" class="screen-title" data-focus-target>Investimento feito!</h1>
+        <p class="success-amount">R$ 100,00 aplicados</p>
+        <p class="success-product">em Tesouro Selic 2029</p>
+
+        <div class="edu-card edu-card--highlight">
+          <p>Nos próximos 7 dias te mandamos um check-in rápido para acompanhar seu rendimento.</p>
+        </div>
+
+        <div class="screen-actions">
+          <button type="button" class="btn-primary" data-action="simulate-day7">Simular dia 7</button>
+          <button type="button" class="btn-secondary btn-demo">Ver carteira</button>
+        </div>
+      </section>
+
+      <!-- TELA 6 — Check-in dia 7 (FER-29) -->
+      <section class="screen" data-screen="day7Checkin" aria-labelledby="day7-title">
+        <p class="section-label">Check-in · Dia 7</p>
+        <h1 id="day7-title" class="screen-title" data-focus-target>7 dias do seu primeiro investimento</h1>
+        <p class="screen-lead">Oi! Vamos ver como foi essa primeira semana.</p>
+
+        <div class="yield-card">
+          <p class="yield-card__label">Seu rendimento</p>
+          <p class="yield-card__value">+ R$ 0,18</p>
+          <p class="yield-card__meta">0,18% no período</p>
+        </div>
+
+        <div class="edu-card">
+          <p class="edu-card__title">O que você aprendeu?</p>
+          <ul>
+            <li>Dinheiro parado rende</li>
+            <li>Selic muda → rendimento muda também</li>
+            <li>Consistência &gt; valor</li>
+          </ul>
+        </div>
+
+        <div class="screen-actions">
+          <button type="button" class="btn-primary" data-action="next">Entendi</button>
+        </div>
+      </section>
+
+      <!-- TELA 7 — Prompt 2ª aplicação (FER-30) -->
+      <section class="screen" data-screen="secondAppPrompt" aria-labelledby="second-title">
+        <p class="section-label">Próximo passo</p>
+        <h1 id="second-title" class="screen-title" data-focus-target>Diversifique sua carteira</h1>
+        <p class="screen-lead">Você tem só 1 produto na carteira. Diversificar reduz risco e mantém o hábito.</p>
+
+        <article class="investment-card">
+          <div class="investment-card__header">
+            <h2 class="investment-card__name">CDB Pós-fixado</h2>
+            <span class="investment-card__rate">13,1% a.a.</span>
+          </div>
+          <hr class="investment-card__divider" />
+          <div class="investment-card__meta">
+            <span>Aplicação mínima: R$ 100</span>
+            <span>Vencimento: 1 ano</span>
+          </div>
+        </article>
+
+        <div class="screen-actions">
+          <button type="button" class="btn-primary" data-action="next">Aplicar R$ 100</button>
+          <button type="button" class="btn-tertiary" data-action="skip-second">Agora não</button>
+        </div>
+      </section>
+
+      <!-- TELA 8 — Fim do fluxo -->
+      <section class="screen" data-screen="done" aria-labelledby="done-title">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h1 id="done-title" class="screen-title" data-focus-target>Segunda aplicação feita!</h1>
+        <p class="screen-lead">Protótipo concluído. Você percorreu o fluxo completo de educação no onboarding.</p>
+
+        <div class="screen-actions">
+          <button type="button" class="btn-primary" data-action="restart">Reiniciar demo</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span class="pa-logo" aria-label="Product Arena">Product Arena</span>
+    </footer>
+  </div>
+
+  <script src="js/flow.js"></script>
+</body>
+</html>
